@@ -4,7 +4,7 @@ import type { Project } from "./types";
  * Seed source for the projects table (`npm run db:seed`).
  *
  * The database is the live source of truth and is edited through /admin.
- * This file mirrors the content as of the November 2026 refresh so a fresh
+ * This file mirrors the content as of the 27 November 2026 update so a fresh
  * database can be rebuilt from it. Re-running the seed overwrites any edits
  * made in the CMS for these slugs, so only run it deliberately.
  *
@@ -60,6 +60,100 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "kingsmith-atlantic",
+    name: "Kingsmith Atlantic",
+    tagline:
+      "Dealership website and inventory system for a heavy-equipment and truck parts dealer in Edmonton, Canada",
+    summary:
+      "The official website and content management system for Kingsmith Atlantic Inc., a dealer of heavy-duty trucks, machinery, equipment and truck parts in Edmonton, Alberta. Customers browse inventory and parts and send quote, rental, sourcing and trade-in requests; staff run everything from an admin dashboard.",
+    category: ["Websites", "Business Software"],
+    status: "In Progress",
+    year: "2026",
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Payload CMS 3",
+      "PostgreSQL",
+      "Tailwind CSS 4",
+      "Resend",
+      "Playwright",
+    ],
+    demo: "https://kingsmith-atlantic.vercel.app",
+    demoLabel: "Preview site",
+    screenshot: "/projects/kingsmith-atlantic.jpg",
+    featured: true,
+    priority: 2,
+    caseStudy: {
+      idea: "A professional online presence for Kingsmith Atlantic Inc., a heavy-equipment and truck parts dealer based in Edmonton, Alberta, selling to buyers in Canada, the United States and further afield. The site's job is to show what's in stock and turn visitors into qualified enquiries. Sales are handled by the team, not through online checkout.",
+      problem:
+        "Heavy equipment and truck parts are high-value, specification-driven purchases. Buyers need to find the right machine or part quickly, check details like make, model, year, condition and fitment, and reach the team with a specific request. The business also needed to manage its own inventory and enquiries without calling a developer for every change.",
+      solution:
+        "A dealership website with a searchable inventory catalogue and a parts catalogue organised by vehicle system, plus enquiry forms for purchases, quotes, rentals, selling or trading in equipment (with photo uploads), and sourcing parts or equipment that aren't listed. Behind it, a content management system lets staff add listings and photos, edit page content and site settings, and work through incoming enquiries. New listings can be posted to the company's Facebook Page automatically.",
+      role: "Sole developer, working directly with the client: turned the brief into a product plan, confirmed business details and decisions with the owner, and built the website, content management system, data model, enquiry handling, Facebook posting and automated tests.",
+      keyFeatures: [
+        "Inventory catalogue with search, filters and detailed listing pages",
+        "Parts catalogue organised by system and subsystem, searchable by part or OEM number, brand and truck make",
+        "The client's catalogue of 247 parts imported across 10 systems",
+        "Enquiry forms for purchases, quotations, rentals, selling or trading in with photos, and sourcing parts or equipment",
+        "Admin dashboard where staff manage listings, photos, categories, services, page content and enquiries",
+        "Optional automatic posting of new listings to the business's Facebook Page",
+        "Prices in CAD or USD, metric units, and quote-only pricing by default",
+        "Sold listings stay visible, marked SOLD, for 90 days, then archive automatically",
+      ],
+      challenges:
+        "Building a system the business can run on its own: everything from service descriptions to delivery notes and feature switches (such as rentals) is editable in the CMS, and unconfirmed content is marked provisional so nothing unverified reaches customers. The client's business model also changed mid-project, dropping import and export services and adding a parts catalogue, and the data model and site were reworked to match without losing existing content.",
+      statusNote:
+        "In progress. The website and CMS are built and deployed for the client's review, with the client's parts catalogue loaded. Next is launch on the business's own domain, with email notifications switched on and real inventory replacing the sample listings.",
+    },
+  },
+  {
+    slug: "trucksnparts",
+    name: "TrucksNParts",
+    tagline:
+      "A heavy-duty truck parts catalogue where buyers make offers, live on trucksnparts.ca",
+    summary:
+      "A rebuild of trucksnparts.ca, a Canadian heavy-duty truck parts site. Buyers search a catalogue of semi-truck parts by system, manufacturer and condition, then send an offer on the part they need; the team reviews and responds from an admin dashboard.",
+    category: ["Websites", "Business Software"],
+    status: "Live",
+    year: "2026",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma",
+      "PostgreSQL",
+      "Better Auth",
+      "Cloudinary",
+      "Resend",
+    ],
+    demo: "https://trucksnparts.ca",
+    demoLabel: "Visit trucksnparts.ca",
+    screenshot: "/projects/trucksnparts.jpg",
+    featured: true,
+    priority: 3,
+    caseStudy: {
+      idea: "Rebuild trucksnparts.ca as a modern parts catalogue built around offers: instead of fixed prices and a checkout, buyers find the part they need and tell the team what they're willing to pay.",
+      problem:
+        "Truck parts buyers usually know exactly what they need, by part number, system or manufacturer, and want to find it fast. Prices on heavy-duty and used parts are often negotiated, so a fixed-price checkout doesn't fit how these sales actually happen.",
+      solution:
+        "A catalogue organised into 10 vehicle systems and 37 subsystems, with search and filters for part type, manufacturer, condition and price, all kept in the page address so a search can be shared. Every part page has an offer form. Customers can create an account to follow their offers, and staff use an admin dashboard to review offers, manage parts and photos, and maintain part types.",
+      role: "Sole developer: rebuilt the site in Next.js and TypeScript, designed the database, built the catalogue, offer flow, customer accounts and admin dashboard, and set up hosting, the database and automatic deployment.",
+      keyFeatures: [
+        "Parts catalogue across 10 systems, 37 subsystems and 17 manufacturers",
+        "Search by part name, SKU or OEM number, with filters for system, part type, manufacturer, condition and price",
+        "Filters kept in the page address, so a search can be bookmarked or shared",
+        "Offer form on every part page, with offers tracked in the customer's account",
+        "Admin dashboard: offers inbox, part management with photo upload, and part types",
+        "Customer accounts with sign-in and password reset",
+        "Automatic deployment: every update runs database migrations and rebuilds the site",
+      ],
+      challenges:
+        "Keeping a catalogue with many systems and subsystems fast and easy to filter, and designing an offer flow that fits how heavy-duty parts are actually sold. The whole setup also runs on free service tiers, so hosting, database and deployment were planned to stay within those limits.",
+      statusNote: "Live on trucksnparts.ca, the business's own domain.",
+    },
+  },
+  {
     slug: "whitefield-hotel",
     name: "Whitefield Hotel",
     tagline:
@@ -83,7 +177,7 @@ export const projects: Project[] = [
     demoLabel: "Live demo",
     screenshot: "/projects/whitefield-hotel.jpg",
     featured: true,
-    priority: 2,
+    priority: 4,
     caseStudy: {
       idea: "A hotel's website is often the first impression a guest gets. This project explores what a complete online presence for a full-service hotel looks like: a site that presents the rooms, restaurant, gym, pool and events well, and lets guests act on what they see by booking directly instead of calling.",
       problem:
@@ -128,7 +222,7 @@ export const projects: Project[] = [
     demoLabel: "Live demo",
     screenshot: "/projects/greenfield-comprehensive-college.jpg",
     featured: true,
-    priority: 3,
+    priority: 5,
     caseStudy: {
       idea: "Show what a school website can do beyond a homepage: take admission applications, let parents check results and pay fees, and give students, parents and staff their own portal, all in one place.",
       problem:
@@ -175,7 +269,7 @@ export const projects: Project[] = [
     demoLabel: "Live demo",
     screenshot: "/projects/ecom-storefront.jpg",
     featured: true,
-    priority: 4,
+    priority: 6,
     caseStudy: {
       idea: "Build a store that fits how a wholesale food business actually works: tiered bulk pricing, accurate inventory, and staff roles, rather than a generic shop template with a 'bulk' label on it.",
       problem:
@@ -221,7 +315,7 @@ export const projects: Project[] = [
     demoLabel: "Live demo",
     screenshot: "/projects/velora-motors.jpg",
     featured: true,
-    priority: 5,
+    priority: 7,
     caseStudy: {
       idea: "Build a car dealership platform that does more than list cars: help buyers work out which car fits their budget and situation, then connect them to a salesperson on WhatsApp when they're ready.",
       problem:
@@ -267,8 +361,8 @@ export const projects: Project[] = [
     demo: "https://solar-nigeria-sigma.vercel.app",
     demoLabel: "Live demo",
     screenshot: "/projects/solar-nigeria.jpg",
-    featured: true,
-    priority: 6,
+    featured: false,
+    priority: 10,
     caseStudy: {
       idea: "Replace the 'contact us for a quote' dead end on most solar company websites with a calculator: tell it which appliances you need to run and for how long, and get a preliminary system size and price.",
       problem:
@@ -312,7 +406,7 @@ export const projects: Project[] = [
     demoLabel: "Admin dashboard",
     screenshot: "/projects/mayor-wizzys-exchange.jpg",
     featured: true,
-    priority: 7,
+    priority: 8,
     caseStudy: {
       idea: "Turn a manual, chat-based crypto trading process (customer messages an admin, agrees a rate, sends payment, waits for a transfer) into a guided Telegram bot.",
       problem:
@@ -357,7 +451,7 @@ export const projects: Project[] = [
     github: "https://github.com/Raz-01/HealthLit-AI",
     screenshot: "/projects/healthlit-ai.jpg",
     featured: true,
-    priority: 8,
+    priority: 9,
     caseStudy: {
       idea: "Make trustworthy health information accessible in low-resource settings: no internet required, not limited to English, and answers grounded in recognised health sources.",
       problem:
@@ -401,8 +495,8 @@ export const projects: Project[] = [
     demo: "https://khk-red.vercel.app",
     demoLabel: "Live demo",
     screenshot: "/projects/khk.jpg",
-    featured: true,
-    priority: 9,
+    featured: false,
+    priority: 11,
     caseStudy: {
       idea: "Give a clothing brand's customers a real 'design your own' experience, where they can see the garment change as they make choices, instead of picking from a few dropdowns.",
       problem:
@@ -448,7 +542,7 @@ export const projects: Project[] = [
     demoLabel: "Marketing site",
     screenshot: "/projects/vidnex.jpg",
     featured: false,
-    priority: 10,
+    priority: 12,
     caseStudy: {
       idea: "A home for African entertainment, starting with one focused scene (Afrobeats and Nigerian comedy), where short videos bring people in, creator-fan relationships keep them, and a single in-app token is how fans support creators. Creators bring their existing audience rather than leaving other platforms.",
       problem:
@@ -492,7 +586,7 @@ export const projects: Project[] = [
     demoLabel: "Live demo",
     screenshot: "/projects/sports-etcetera.jpg",
     featured: false,
-    priority: 11,
+    priority: 13,
     caseStudy: {
       idea: "Give a local sports retailer a proper online store: browse by category and brand, manage stock and delivery zones, and pay with a Nigerian payment provider.",
       problem:
@@ -525,7 +619,7 @@ export const projects: Project[] = [
     stack: ["Kotlin", "Android IME", "FastAPI", "Gemini API"],
     github: "https://github.com/Raz-01/Meliboard",
     featured: false,
-    priority: 12,
+    priority: 14,
     caseStudy: {
       idea: "Put AI writing help into the keyboard itself, so it works in every app instead of inside one chat product.",
       problem:
@@ -568,7 +662,7 @@ export const projects: Project[] = [
     demoLabel: "Live demo",
     screenshot: "/projects/firdaos-haven.jpg",
     featured: false,
-    priority: 13,
+    priority: 15,
     caseStudy: {
       idea: "A polished, editorial-style store for a fragrance brand, built as a reusable template.",
       problem:
@@ -602,7 +696,7 @@ export const projects: Project[] = [
     demoLabel: "Live demo",
     screenshot: "/projects/ceo-damola-jewels.jpg",
     featured: false,
-    priority: 14,
+    priority: 16,
     caseStudy: {
       idea: "A clean storefront for a jewellery brand where buying takes as few steps as possible (browse, add to cart, pay), with WhatsApp for anything a checkout form can't handle.",
       problem:
